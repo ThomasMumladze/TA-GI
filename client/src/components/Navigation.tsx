@@ -13,12 +13,12 @@ const Navigation = () => {
                 <li>
                     <Link to={"/ta-gi/packages"}>პაკეტები</Link>
                 </li>
-                <li>
+                {/* <li>
                     <Link to={"/ta-gi/work"}>ნამუშევრები</Link>
                 </li>
                 <li>
                     <Link to={"/ta-gi/blog"}>ბლოგი</Link>
-                </li>
+                </li> */}
                 <li>
                     <Link to={"/ta-gi/contact"}>კონტაქტი</Link>
                 </li>
