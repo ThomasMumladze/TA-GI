@@ -1,4 +1,6 @@
 @use "./pages/main";
+@use "./pages/packages";
+@use "./pages/contact";
 
 // --- Main Page Section Styles
 @use "../pages/main/sections/style/about";
@@ -7,5 +9,3 @@
 @use "../pages/main/sections/style/feature";
 @use "../pages/main/sections/style/process";
 @use "../pages/main/sections/style/before-after";
-
-@use "./pages/packages";
