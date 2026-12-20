@@ -169,6 +169,13 @@
                     resize: vertical;
                 }
 
+                &__error {
+                    color: #d22;
+                    font-size: 13px;
+                    padding-left: 6px;
+                    margin-top: 3px;
+                }
+
                 &__submit {
                     display: flex;
                     align-items: center;

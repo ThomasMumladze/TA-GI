@@ -1,51 +1,24 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import ReCAPTCHA from "react-google-recaptcha";
 import { Phone, Mail, MapPinned, Clock, Send } from "lucide-react";
 
+import { useContactForm } from "../features/contact/useContactForm";
+import { FIELD_LIMITS, SERVICE_OPTIONS } from "../features/contact/contactForm.utils";
+
 const Contact = () => {
-    const formRef = useRef<HTMLFormElement>(null);
+    const {
+        values,
+        errors,
+        submitStatus,
+        isSending,
+        isRateLimited,
+        retryAfter,
+        recaptchaRef,
+        handleChange,
+        handleCaptchaChange,
+        handleSubmit,
+    } = useContactForm();
 
-    const [isSending, setIsSending] = useState(false);
-    const [submitStatus, setSubmitStatus] = useState<{
-        type: "success" | "error";
-        message: string;
-    } | null>(null);
-
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
-        if (!formRef.current || isSending) return;
-
-        setIsSending(true);
-        setSubmitStatus(null);
-
-        try {
-            await emailjs.sendForm(
-                import.meta.env.VITE_EMAILJS_SERVICE_ID,
-                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-                formRef.current,
-                {
-                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-                },
-            );
-
-            formRef.current.reset();
-
-            setSubmitStatus({
-                type: "success",
-                message: "შეტყობინება წარმატებით გაიგზავნა!",
-            });
-        } catch (error) {
-            console.error("Email sending failed:", error);
-
-            setSubmitStatus({
-                type: "error",
-                message: "შეტყობინების გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან.",
-            });
-        } finally {
-            setIsSending(false);
-        }
-    };
+    const isDisabled = isSending || isRateLimited;
 
     return (
         <section className="contact">
@@ -113,7 +86,7 @@ const Contact = () => {
 
                     <div className="contact-form">
                         <div className="contact-form__card">
-                            <form ref={formRef} className="contact-form__form" onSubmit={handleSubmit}>
+                            <form className="contact-form__form" onSubmit={handleSubmit} noValidate>
                                 <h3 className="contact-form__title">გამოგვიგზავნეთ შეტყობინება</h3>
 
                                 <div className="contact-form__row">
@@ -126,11 +99,20 @@ const Contact = () => {
                                             id="contact-name"
                                             type="text"
                                             name="name"
+                                            value={values.name}
+                                            onChange={handleChange}
                                             placeholder="თქვენი სახელი"
                                             className="contact-form__input"
-                                            required
-                                            maxLength={100}
+                                            maxLength={FIELD_LIMITS.nameMax}
+                                            aria-invalid={!!errors.name}
+                                            aria-describedby={errors.name ? "contact-name-error" : undefined}
                                         />
+
+                                        {errors.name && (
+                                            <span id="contact-name-error" className="contact-form__error">
+                                                {errors.name}
+                                            </span>
+                                        )}
                                     </div>
 
                                     <div className="contact-form__field">
@@ -142,11 +124,20 @@ const Contact = () => {
                                             id="contact-phone"
                                             type="tel"
                                             name="phone"
+                                            value={values.phone}
+                                            onChange={handleChange}
                                             placeholder="5XX XX XX XX"
                                             className="contact-form__input"
-                                            required
-                                            maxLength={20}
+                                            maxLength={FIELD_LIMITS.phoneMax}
+                                            aria-invalid={!!errors.phone}
+                                            aria-describedby={errors.phone ? "contact-phone-error" : undefined}
                                         />
+
+                                        {errors.phone && (
+                                            <span id="contact-phone-error" className="contact-form__error">
+                                                {errors.phone}
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
 
@@ -160,10 +151,20 @@ const Contact = () => {
                                             id="contact-email"
                                             type="email"
                                             name="email"
+                                            value={values.email}
+                                            onChange={handleChange}
                                             placeholder="name@example.com"
                                             className="contact-form__input"
-                                            maxLength={254}
+                                            maxLength={FIELD_LIMITS.emailMax}
+                                            aria-invalid={!!errors.email}
+                                            aria-describedby={errors.email ? "contact-email-error" : undefined}
                                         />
+
+                                        {errors.email && (
+                                            <span id="contact-email-error" className="contact-form__error">
+                                                {errors.email}
+                                            </span>
+                                        )}
                                     </div>
 
                                     <div className="contact-form__field">
@@ -174,27 +175,19 @@ const Contact = () => {
                                         <select
                                             id="contact-service"
                                             name="service"
+                                            value={values.service}
+                                            onChange={handleChange}
                                             className="contact-form__input contact-form__select"
-                                            defaultValue="სახლებისა და ბინების დასუფთავება"
+                                            aria-invalid={!!errors.service}
                                         >
-                                            <option value="სახლებისა და ბინების დასუფთავება">
-                                                სახლებისა და ბინების დასუფთავება
-                                            </option>
-
-                                            <option value="ოფისების დასუფთავება">ოფისების დასუფთავება</option>
-
-                                            <option value="კომერციული ფართების დასუფთავება">
-                                                კომერციული ფართების დასუფთავება
-                                            </option>
-
-                                            <option value="გენერალური დასუფთავება">გენერალური დასუფთავება</option>
-
-                                            <option value="რემონტის შემდგომი დასუფთავება">
-                                                რემონტის შემდგომი დასუფთავება
-                                            </option>
-
-                                            <option value="სამრეწველო დასუფთავება">სამრეწველო დასუფთავება</option>
+                                            {SERVICE_OPTIONS.map((option) => (
+                                                <option key={option} value={option}>
+                                                    {option}
+                                                </option>
+                                            ))}
                                         </select>
+
+                                        {errors.service && <span className="contact-form__error">{errors.service}</span>}
                                     </div>
                                 </div>
 
@@ -206,11 +199,32 @@ const Contact = () => {
                                     <textarea
                                         id="contact-message"
                                         name="message"
+                                        value={values.message}
+                                        onChange={handleChange}
                                         rows={4}
                                         placeholder="დამატებითი დეტალები ან შეკითხვები..."
                                         className="contact-form__textarea"
-                                        maxLength={3000}
+                                        maxLength={FIELD_LIMITS.messageMax}
+                                        aria-invalid={!!errors.message}
+                                        aria-describedby={errors.message ? "contact-message-error" : undefined}
                                     />
+
+                                    {errors.message && (
+                                        <span id="contact-message-error" className="contact-form__error">
+                                            {errors.message}
+                                        </span>
+                                    )}
+                                </div>
+
+                                <div className="contact-form__field contact-form__captcha">
+                                    <ReCAPTCHA
+                                        ref={recaptchaRef}
+                                        sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                                        onChange={handleCaptchaChange}
+                                        hl="ka"
+                                    />
+
+                                    {errors.captcha && <span className="contact-form__error">{errors.captcha}</span>}
                                 </div>
 
                                 {submitStatus && (
@@ -222,9 +236,11 @@ const Contact = () => {
                                     </div>
                                 )}
 
-                                <button type="submit" className="contact-form__submit" disabled={isSending}>
+                                <button type="submit" className="contact-form__submit" disabled={isDisabled}>
                                     {isSending ? (
                                         "იგზავნება..."
+                                    ) : isRateLimited ? (
+                                        `დაელოდეთ ${retryAfter} წმ`
                                     ) : (
                                         <>
                                             <Send />
