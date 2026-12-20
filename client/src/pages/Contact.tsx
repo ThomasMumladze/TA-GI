@@ -2,7 +2,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { Phone, Mail, MapPinned, Clock, Send } from "lucide-react";
 
 import { useContactForm } from "../features/contact/useContactForm";
-import { FIELD_LIMITS, SERVICE_OPTIONS } from "../features/contact/contactForm.utils";
+import { FIELD_LIMITS, SERVICE_OPTIONS, formatWaitTime } from "../features/contact/contactForm.utils";
 
 const Contact = () => {
     const {
@@ -240,7 +240,7 @@ const Contact = () => {
                                     {isSending ? (
                                         "იგზავნება..."
                                     ) : isRateLimited ? (
-                                        `დაელოდეთ ${retryAfter} წმ`
+                                        `დაელოდეთ: ${formatWaitTime(retryAfter)}`
                                     ) : (
                                         <>
                                             <Send />

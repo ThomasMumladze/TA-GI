@@ -175,6 +175,11 @@
                     padding-left: 6px;
                     margin-top: 3px;
                 }
+                &__status {
+                    &--success {
+                        color: #35b879;
+                    }
+                }
 
                 &__submit {
                     display: flex;

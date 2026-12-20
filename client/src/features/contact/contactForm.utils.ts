@@ -17,6 +17,8 @@ export interface SubmitStatus {
 
 // ---------- Constants ----------
 
+export const SUCCESS_MESSAGE_DURATION_MS = 5000;
+
 export const SERVICE_OPTIONS = [
     "სახლებისა და ბინების დასუფთავება",
     "ოფისების დასუფთავება",
@@ -42,13 +44,24 @@ export const FIELD_LIMITS = {
     messageMax: 3000,
 } as const;
 
-const formatWait = (seconds: number): string => (seconds >= 60 ? `${Math.ceil(seconds / 60)} წუთში` : `${seconds} წამში`);
+// Converts seconds to a "1 საათი 25 წუთი" style label (rounded up to whole minutes)
+export const formatWaitTime = (totalSeconds: number): string => {
+    const totalMinutes = Math.max(1, Math.ceil(totalSeconds / 60));
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    const parts: string[] = [];
+    if (hours > 0) parts.push(`${hours} საათი`);
+    if (minutes > 0) parts.push(`${minutes} წუთი`);
+
+    return parts.join(" ");
+};
 
 // Submit status messages shown under the form
 export const MESSAGES = {
     success: "შეტყობინება წარმატებით გაიგზავნა!",
     sendFailed: "შეტყობინების გაგზავნა ვერ მოხერხდა. სცადეთ თავიდან.",
-    rateLimited: (seconds: number) => `შეტყობინებები ძალიან ხშირად იგზავნება. სცადეთ ${formatWait(seconds)}.`,
+    rateLimited: (seconds: number) => `შეტყობინებები ძალიან ხშირად იგზავნება. დარჩენილი დრო: ${formatWaitTime(seconds)}.`,
 };
 
 // ---------- Validation ----------
@@ -86,6 +99,10 @@ export const validateContactForm = (values: ContactFormValues, captchaToken: str
     if (!(SERVICE_OPTIONS as readonly string[]).includes(values.service)) {
         errors.service = "აირჩიეთ ვალიდური სერვისი.";
     }
+
+    if (!values.message) errors.message = "შეიყვანეთ შეტყობინება";
+
+    if (values.message.length < 30) errors.message = "მინიმუმ 30 სიმბოლო";
 
     if (values.message.length > FIELD_LIMITS.messageMax) {
         errors.message = `შეტყობიენბა არ უნდა აღემატებოდეს  ${FIELD_LIMITS.messageMax} სიმბოლოს.`;

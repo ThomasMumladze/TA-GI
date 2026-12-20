@@ -3,7 +3,14 @@ import type { ChangeEvent, FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import type ReCAPTCHA from "react-google-recaptcha";
 
-import { INITIAL_VALUES, MESSAGES, getRetryAfterMs, recordSubmission, validateContactForm } from "./contactForm.utils.ts";
+import {
+    INITIAL_VALUES,
+    MESSAGES,
+    SUCCESS_MESSAGE_DURATION_MS,
+    getRetryAfterMs,
+    recordSubmission,
+    validateContactForm,
+} from "./contactForm.utils.ts";
 import type { ContactFormErrors, ContactFormValues, SubmitStatus } from "./contactForm.utils.ts";
 
 const msToSeconds = (ms: number) => Math.ceil(ms / 1000);
@@ -35,6 +42,14 @@ export const useContactForm = () => {
 
         return () => clearInterval(id);
     }, [isRateLimited]);
+
+    useEffect(() => {
+        if (submitStatus?.type !== "success") return;
+
+        const id = setTimeout(() => setSubmitStatus(null), SUCCESS_MESSAGE_DURATION_MS);
+
+        return () => clearTimeout(id);
+    }, [submitStatus]);
 
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
