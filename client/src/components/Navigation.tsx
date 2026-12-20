@@ -7,9 +7,9 @@ const Navigation = () => {
                 <li>
                     <Link to={"/"}>მთავარი</Link>
                 </li>
-                <li>
+                {/* <li>
                     <Link to={"/ta-gi/calculator"}>კალკულატორი</Link>
-                </li>
+                </li> */}
                 <li>
                     <Link to={"/ta-gi/packages"}>პაკეტები</Link>
                 </li>

@@ -1,4 +1,5 @@
 import { Sparkles, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Link } from "react-router";
 
 const Hero = () => {
     return (
@@ -23,20 +24,22 @@ const Hero = () => {
 
                         {/* Action Buttons */}
                         <div className="hero-actions">
-                            <button
+                            <Link
+                                to={"/ta-gi/packages"}
                                 // onClick={() => scrollToSection("services")}
                                 className="hero-button hero-button-primary"
                             >
                                 ჩვენი მომსახურება
                                 <ArrowRight className="hero-button-icon" />
-                            </button>
+                            </Link>
 
-                            <button
+                            <Link
+                                to={"/ta-gi/contact"}
                                 // onClick={() => scrollToSection("contact")}
                                 className="hero-button hero-button-secondary"
                             >
                                 დაგვიკავშირდით
-                            </button>
+                            </Link>
                         </div>
 
                         {/* Trust Indicators */}
