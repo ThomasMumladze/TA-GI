@@ -13,15 +13,15 @@ const Contact = lazy(() => import("./pages/Contact"));
 
 const AppRouter = createBrowserRouter([
     {
-        path: "/",
+        path: "/tagi",
         element: <App />,
         children: [
             { index: true, element: <Main /> },
-            { path: "ta-gi/calculator", element: <Calculator /> },
-            { path: "ta-gi/packages", element: <Packages /> },
-            { path: "ta-gi/work", element: <OurWork /> },
-            { path: "ta-gi/blog", element: <Blog /> },
-            { path: "ta-gi/contact", element: <Contact /> },
+            { path: "calculator", element: <Calculator /> },
+            { path: "packages", element: <Packages /> },
+            { path: "work", element: <OurWork /> },
+            { path: "blog", element: <Blog /> },
+            { path: "contact", element: <Contact /> },
         ],
     },
 ]);

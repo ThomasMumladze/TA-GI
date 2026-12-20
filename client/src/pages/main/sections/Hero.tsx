@@ -25,7 +25,7 @@ const Hero = () => {
                         {/* Action Buttons */}
                         <div className="hero-actions">
                             <Link
-                                to={"/ta-gi/packages"}
+                                to={"/tagi/packages"}
                                 // onClick={() => scrollToSection("services")}
                                 className="hero-button hero-button-primary"
                             >
@@ -34,7 +34,7 @@ const Hero = () => {
                             </Link>
 
                             <Link
-                                to={"/ta-gi/contact"}
+                                to={"/tagi/contact"}
                                 // onClick={() => scrollToSection("contact")}
                                 className="hero-button hero-button-secondary"
                             >
