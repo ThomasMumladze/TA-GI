@@ -1,5 +1,4 @@
 import { Phone, Mail, MapPin } from "lucide-react";
-import { Link } from "react-router";
 import Navigation from "../components/Navigation";
 
 const Footer = () => {
