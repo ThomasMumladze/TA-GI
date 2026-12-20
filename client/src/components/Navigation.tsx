@@ -5,13 +5,13 @@ const Navigation = () => {
         <nav>
             <ul>
                 <li>
-                    <Link to={"/tagi"}>მთავარი</Link>
+                    <Link to={"/"}>მთავარი</Link>
                 </li>
                 {/* <li>
                     <Link to={"/ta-gi/calculator"}>კალკულატორი</Link>
                 </li> */}
                 <li>
-                    <Link to={"packages"}>პაკეტები</Link>
+                    <Link to={"/ta-gi/packages"}>პაკეტები</Link>
                 </li>
                 {/* <li>
                     <Link to={"/ta-gi/work"}>ნამუშევრები</Link>
@@ -20,7 +20,7 @@ const Navigation = () => {
                     <Link to={"/ta-gi/blog"}>ბლოგი</Link>
                 </li> */}
                 <li>
-                    <Link to={"contact"}>კონტაქტი</Link>
+                    <Link to={"/ta-gi/contact"}>კონტაქტი</Link>
                 </li>
             </ul>
         </nav>

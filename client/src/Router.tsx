@@ -5,23 +5,23 @@ import { lazy } from "react";
 const App = lazy(() => import("./App"));
 const Main = lazy(() => import("./pages/main/Main"));
 
-const Calculator = lazy(() => import("./pages/Calculator"));
+// const Calculator = lazy(() => import("./pages/Calculator"));
 const Packages = lazy(() => import("./pages/Packages"));
-const OurWork = lazy(() => import("./pages/OurWorks"));
-const Blog = lazy(() => import("./pages/Blog"));
+// const OurWork = lazy(() => import("./pages/OurWorks"));
+// const Blog = lazy(() => import("./pages/Blog"));
 const Contact = lazy(() => import("./pages/Contact"));
 
 const AppRouter = createBrowserRouter([
     {
-        path: "/tagi",
+        path: "/",
         element: <App />,
         children: [
             { index: true, element: <Main /> },
-            { path: "calculator", element: <Calculator /> },
-            { path: "packages", element: <Packages /> },
-            { path: "work", element: <OurWork /> },
-            { path: "blog", element: <Blog /> },
-            { path: "contact", element: <Contact /> },
+            // { path: "ta-gi/calculator", element: <Calculator /> },
+            { path: "ta-gi/packages", element: <Packages /> },
+            // { path: "ta-gi/work", element: <OurWork /> },
+            // { path: "ta-gi/blog", element: <Blog /> },
+            { path: "ta-gi/contact", element: <Contact /> },
         ],
     },
 ]);
