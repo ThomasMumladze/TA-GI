@@ -1,0 +1,1 @@
+import{t as e}from"./index-COhX8yMS.js";import{t}from"./createLucideIcon-DzRH8XIL.js";var n={name:`circle-check`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`m16 9-5.5 5.5L8 12`,key:`xofnsj`}]],aliases:[`check-circle-2`]};n.node;var r=t(n),i=e(),a=e=>{let{textContent:t}=e;return(0,i.jsx)(`span`,{className:`badge`,children:t})};export{r as n,a as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./index-COhX8yMS.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`works`});export{n as default};
